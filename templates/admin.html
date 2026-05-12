@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Центр сантехники</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #0d4a96;
+            --accent-color: #ff6b35;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Open Sans', sans-serif; background-color: #f4f6f9; color: var(--dark-color); }
+        
+        /* Login Screen */
+        #login-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            display: flex; align-items: center; justify-content: center; z-index: 2000;
+        }
+        .login-box {
+            background: white; padding: 40px; border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 100%; max-width: 400px;
+        }
+        .login-box h2 { text-align: center; color: var(--secondary-color); margin-bottom: 25px; }
+        
+        /* Admin Layout */
+        #admin-panel { display: none; }
+        .admin-header {
+            background: white; box-shadow: var(--box-shadow); padding: 15px 30px;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .admin-logo { font-family: 'Roboto', sans-serif; font-weight: 700; font-size: 1.4rem; color: var(--secondary-color); }
+        .admin-logo span { color: var(--accent-color); }
+        .logout-btn {
+            background: var(--danger-color); color: white; border: none;
+            padding: 8px 20px; border-radius: 50px; cursor: pointer; font-weight: 600;
+        }
+
+        .admin-container { max-width: 1400px; margin: 30px auto; padding: 0 20px; }
+        
+        /* Stats Cards */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card {
+            background: white; padding: 25px; border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow); border-left: 4px solid var(--primary-color);
+        }
+        .stat-card h3 { font-size: 0.9rem; color: var(--gray-color); margin-bottom: 10px; }
+        .stat-card .number { font-size: 2.5rem; font-weight: 700; color: var(--secondary-color); }
+        .stat-card.new { border-left-color: var(--success-color); }
+        .stat-card.warning { border-left-color: var(--warning-color); }
+
+        /* Content Sections */
+        .content-section { background: white; border-radius: var(--border-radius); box-shadow: var(--box-shadow); padding: 30px; margin-bottom: 30px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px solid var(--light-gray); padding-bottom: 15px; }
+        .section-header h2 { font-size: 1.5rem; color: var(--secondary-color); }
+        
+        /* Filters */
+        .filters { display: flex; gap: 15px; margin-bottom: 20px; }
+        .filter-btn {
+            padding: 8px 20px; border: 2px solid var(--light-gray); background: white;
+            border-radius: 30px; cursor: pointer; font-weight: 600; transition: var(--transition);
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+        /* Table */
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--light-gray); }
+        th { background: var(--light-color); font-weight: 600; color: var(--secondary-color); }
+        tr:hover { background-color: #f8f9fa; }
+        
+        .status-badge {
+            padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+        }
+        .status-new { background: #d4edda; color: #155724; }
+        .status-read { background: #e2e3e5; color: #383d41; }
+        
+        .action-btn {
+            padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; margin-right: 5px; font-size: 0.9rem;
+        }
+        .btn-view { background: var(--primary-color); color: white; }
+        .btn-delete { background: var(--danger-color); color: white; }
+
+        /* Modal */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 3000; align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background: white; padding: 30px; border-radius: var(--border-radius);
+            width: 100%; max-width: 500px; position: relative;
+        }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; }
+        .modal-row { margin-bottom: 15px; }
+        .modal-label { font-weight: 600; color: var(--gray-color); font-size: 0.9rem; }
+        .modal-value { font-size: 1.1rem; color: var(--dark-color); }
+
+        /* Forms */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid var(--light-gray); border-radius: var(--border-radius); }
+        .submit-btn {
+            width: 100%; background: var(--primary-color); color: white; border: none;
+            padding: 12px; border-radius: var(--border-radius); font-weight: 600; cursor: pointer;
+        }
+        .submit-btn:hover { background: var(--secondary-color); }
+
+        .empty-state { text-align: center; padding: 40px; color: var(--gray-color); }
+    </style>
+</head>
+<body>
+
+    <!-- Экран входа -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>🔐 Вход для администратора</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="password" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="submit-btn">Войти</button>
+                <p id="login-error" style="color: var(--danger-color); margin-top: 10px; display: none; text-align: center;">Неверный пароль</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Панель управления -->
+    <div id="admin-panel">
+        <header class="admin-header">
+            <div class="admin-logo">Админ <span>Панель</span></div>
+            <button class="logout-btn" onclick="logout()">Выйти</button>
+        </header>
+
+        <div class="admin-container">
+            <!-- Статистика -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Всего заявок</h3>
+                    <div class="number" id="total-count">0</div>
+                </div>
+                <div class="stat-card new">
+                    <h3>Новые</h3>
+                    <div class="number" id="new-count">0</div>
+                </div>
+                <div class="stat-card warning">
+                    <h3>Обработано</h3>
+                    <div class="number" id="read-count">0</div>
+                </div>
+            </div>
+
+            <!-- Список заявок -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2>Заявки с сайта</h2>
+                    <button class="filter-btn" onclick="loadRequests()">🔄 Обновить</button>
+                </div>
+                
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterRequests('all', this)">Все</button>
+                    <button class="filter-btn" onclick="filterRequests('new', this)">Новые</button>
+                    <button class="filter-btn" onclick="filterRequests('read', this)">Обработанные</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="requests-table">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Имя</th>
+                                <th>Телефон</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requests-body">
+                            <!-- Данные загружаются через JS -->
+                        </tbody>
+                    </table>
+                    <div id="empty-state" class="empty-state" style="display: none;">
+                        Заявок пока нет
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно просмотра -->
+    <div class="modal" id="viewModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 style="margin-bottom: 20px; color: var(--secondary-color);">Детали заявки</h2>
+            <div class="modal-row">
+                <div class="modal-label">Дата:</div>
+                <div class="modal-value" id="modal-date"></div>
+            </div>
+            <div class="modal-row">
+                <div class="modal-label">Имя:</div>
+                <div class="modal-value" id="modal-name"></div>
+            </div>
+            <div class="modal-row">
+                <div class="modal-label">Телефон:</div>
+                <div class="modal-value" id="modal-phone"></div>
+            </div>
+            <div class="modal-row">
+                <div class="modal-label">Сообщение:</div>
+                <div class="modal-value" id="modal-message" style="white-space: pre-wrap;"></div>
+            </div>
+            <div style="margin-top: 25px; display: flex; gap: 10px;">
+                <button class="action-btn btn-view" style="flex: 1;" onclick="markAsRead()">Отметить как прочитанное</button>
+                <a id="call-link" href="#" class="action-btn btn-view" style="text-decoration: none; text-align: center; flex: 1;">Позвонить</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Конфигурация ---
+        // В реальном проекте пароль должен проверяться на сервере!
+        const ADMIN_PASSWORD = "admin123"; 
+        let allRequests = [];
+        let currentFilter = 'all';
+        let selectedRequestId = null;
+
+        // --- Инициализация ---
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            // Для демонстрации создадим фейковые данные, если бэкенд еще не готов
+            // В реальном проекте здесь будет fetch('/api/requests')
+        });
+
+        // --- Авторизация ---
+        function checkAuth() {
+            if (localStorage.getItem('isAdmin') === 'true') {
+                showAdminPanel();
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            
+            // ВНИМАНИЕ: Это пример. В реальном проекте отправляйте POST запрос на /admin/login
+            if (password === ADMIN_PASSWORD) {
+                localStorage.setItem('isAdmin', 'true');
+                showAdminPanel();
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        });
+
+        function showAdminPanel() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'block';
+            loadRequests(); // Загружаем данные
+        }
+
+        function logout() {
+            localStorage.removeItem('isAdmin');
+            location.reload();
+        }
+
+        // --- Работа с данными ---
+   function loadRequests() {
+    fetch('/api/requests')
+        .then(res => {
+            if (res.status === 403) throw new Error('Unauthorized');
+            return res.json();
+        })
+        .then(data => {
+            allRequests = data;
+            renderTable();
+            updateStats();
+        })
+        .catch(err => {
+            console.error('Ошибка загрузки:', err);
+            // Если ошибка авторизации, можно редиректить на вход
+        });
+}
+        function generateDemoData() {
+            // Генерация тестовых данных для визуализации
+            return [
+                { id: 1, name: "Иван Петров", phone: "+7 (910) 123-45-67", message: "Интересует ванна акриловая", date: "2023-10-25 10:30", status: "new" },
+                { id: 2, name: "Анна Смирнова", phone: "+7 (999) 000-00-00", message: "Нужна консультация по котлу", date: "2023-10-24 15:45", status: "read" },
+                { id: 3, name: "Сергей Козлов", phone: "+7 (4712) 55-55-55", message: "Есть ли доставка в Курск?", date: "2023-10-25 12:15", status: "new" }
+            ];
+        }
+
+        function saveRequests() {
+            localStorage.setItem('site_requests', JSON.stringify(allRequests));
+            updateStats();
+        }
+
+        // --- Отрисовка ---
+        function renderTable() {
+            const tbody = document.getElementById('requests-body');
+            const emptyState = document.getElementById('empty-state');
+            tbody.innerHTML = '';
+
+            let filtered = allRequests;
+            if (currentFilter === 'new') filtered = allRequests.filter(r => r.status === 'new');
+            if (currentFilter === 'read') filtered = allRequests.filter(r => r.status === 'read');
+
+            if (filtered.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            emptyState.style.display = 'none';
+
+            // Сортировка: новые сверху
+            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            filtered.forEach(req => {
+                const tr = document.createElement('tr');
+                const statusClass = req.status === 'new' ? 'status-new' : 'status-read';
+                const statusText = req.status === 'new' ? 'Новая' : 'Обработана';
+                
+                tr.innerHTML = `
+                    <td>${req.date}</td>
+                    <td><strong>${req.name}</strong></td>
+                    <td>${req.phone}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <button class="action-btn btn-view" onclick="openModal(${req.id})">👁️</button>
+                        <button class="action-btn btn-delete" onclick="deleteRequest(${req.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateStats() {
+            document.getElementById('total-count').textContent = allRequests.length;
+            document.getElementById('new-count').textContent = allRequests.filter(r => r.status === 'new').length;
+            document.getElementById('read-count').textContent = allRequests.filter(r => r.status === 'read').length;
+        }
+
+        function filterRequests(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTable();
+        }
+
+        // --- Модальное окно ---
+        function openModal(id) {
+            const req = allRequests.find(r => r.id === id);
+            if (!req) return;
+
+            selectedRequestId = id;
+            document.getElementById('modal-date').textContent = req.date;
+            document.getElementById('modal-name').textContent = req.name;
+            document.getElementById('modal-phone').textContent = req.phone;
+            document.getElementById('modal-message').textContent = req.message;
+            document.getElementById('call-link').href = `tel:${req.phone.replace(/\s/g, '')}`;
+            
+            document.getElementById('viewModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('viewModal').style.display = 'none';
+            selectedRequestId = null;
+        }
+
+        function markAsRead() {
+            if (!selectedRequestId) return;
+            const req = allRequests.find(r => r.id === selectedRequestId);
+            if (req && req.status === 'new') {
+                req.status = 'read';
+                saveRequests();
+                renderTable();
+                closeModal();
+            }
+        }
+
+        function deleteRequest(id) {
+            if(confirm('Вы уверены, что хотите удалить эту заявку?')) {
+                allRequests = allRequests.filter(r => r.id !== id);
+                saveRequests();
+                renderTable();
+            }
+        }
+
+        // Закрытие модального окна по клику вне
+        window.onclick = function(event) {
+            const modal = document.getElementById('viewModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

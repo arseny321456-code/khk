@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Центр сантехники и отопления - Курск</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ... все стили остаются без изменений ... */
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #0d4a96;
+            --accent-color: #ff6b35;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #28a745;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Open Sans', sans-serif; line-height: 1.6; color: var(--dark-color); background-color: #fff; }
+        h1, h2, h3, h4, h5 { font-family: 'Roboto', sans-serif; font-weight: 700; line-height: 1.3; margin-bottom: 1rem; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header Styles */
+        header { background-color: white; box-shadow: var(--box-shadow); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .logo { display: flex; align-items: center; }
+        .logo-icon { font-size: 2.5rem; color: var(--primary-color); margin-right: 10px; }
+        .logo-text { font-family: 'Roboto', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--secondary-color); }
+        .logo-text span { color: var(--accent-color); }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { text-decoration: none; color: var(--dark-color); font-weight: 600; font-size: 1.05rem; transition: var(--transition); position: relative; padding: 5px 0; }
+        nav ul li a:hover, nav ul li a.active { color: var(--primary-color); }
+        nav ul li a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: var(--primary-color); transition: var(--transition); }
+        nav ul li a:hover::after, nav ul li a.active::after { width: 100%; }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; color: var(--primary-color); cursor: pointer; }
+        
+        /* Hero Section */
+        .hero { background: linear-gradient(rgba(13, 74, 150, 0.85), rgba(26, 115, 232, 0.9)), url('https://placehold.co/1920x1080/0d4a96/ffffff?text=Сантехника+и+Отопление') center/cover no-repeat; height: 100vh; display: flex; align-items: center; text-align: center; color: white; padding-top: 80px; }
+        .hero-content { max-width: 800px; margin: 0 auto; padding-top: 60px; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; text-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.5rem; margin-bottom: 30px; font-weight: 300; }
+        .btn { display: inline-block; background-color: var(--accent-color); color: white; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: var(--transition); border: 2px solid var(--accent-color); cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+        .btn:hover { background-color: #e55a2b; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4); }
+        .btn-outline { background-color: transparent; border: 2px solid white; margin-left: 15px; }
+        .btn-outline:hover { background-color: white; color: var(--secondary-color); }
+        
+        /* Section Styles */
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; position: relative; display: inline-block; padding-bottom: 15px; }
+        .section-title h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 70px; height: 4px; background-color: var(--accent-color); border-radius: 2px; }
+        .section-title p { color: var(--gray-color); margin-top: 15px; font-size: 1.1rem; }
+        
+        /* Advantages Section */
+        .advantages { background-color: var(--light-color); }
+        .advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+        .advantage-card { background: white; border-radius: var(--border-radius); padding: 30px; text-align: center; box-shadow: var(--box-shadow); transition: var(--transition); }
+        .advantage-card:hover { transform: translateY(-10px); box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15); }
+        .advantage-icon { font-size: 3rem; color: var(--primary-color); margin-bottom: 20px; }
+        .advantage-card h3 { margin-bottom: 15px; font-size: 1.5rem; }
+        
+        /* Catalog Section */
+        .catalog-categories { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 40px; }
+        .category-btn { background: white; border: 2px solid var(--light-gray); padding: 8px 20px; border-radius: 30px; font-family: 'Open Sans', sans-serif; font-weight: 600; cursor: pointer; transition: var(--transition); }
+        .category-btn.active, .category-btn:hover { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; margin-top: 30px; }
+        .product-card { background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--box-shadow); transition: var(--transition); }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); }
+        .product-img { height: 200px; width: 100%; background-color: var(--light-gray); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--primary-color); }
+        .product-info { padding: 20px; }
+        .product-title { font-size: 1.3rem; margin-bottom: 10px; }
+        .product-price { font-weight: 700; font-size: 1.4rem; color: var(--accent-color); margin: 10px 0; }
+        .product-desc { color: var(--gray-color); margin-bottom: 15px; font-size: 0.95rem; }
+        
+        /* About Section */
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-text h3 { font-size: 2rem; margin-bottom: 25px; color: var(--secondary-color); }
+        .about-text p { margin-bottom: 20px; font-size: 1.05rem; }
+        .working-hours { background-color: var(--light-color); border-radius: var(--border-radius); padding: 25px; margin-top: 20px; }
+        .working-hours h4 { font-size: 1.4rem; margin-bottom: 15px; color: var(--secondary-color); }
+        .working-hours ul { list-style: none; }
+        .working-hours li { padding: 8px 0; border-bottom: 1px solid var(--light-gray); display: flex; justify-content: space-between; }
+        .working-hours li:last-child { border-bottom: none; }
+        .map-container { height: 350px; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; text-align: center; padding: 20px; }
+        .map-placeholder { background-color: #e9ecef; border: 2px dashed #adb5bd; border-radius: var(--border-radius); padding: 20px; text-align: center; }
+        
+        /* Reviews Section */
+        .reviews { background-color: var(--light-color); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .review-card { background: white; border-radius: var(--border-radius); padding: 30px; box-shadow: var(--box-shadow); position: relative; }
+        .review-card::before { content: '"'; position: absolute; top: 15px; left: 20px; font-size: 5rem; color: rgba(26, 115, 232, 0.1); font-family: Georgia, serif; line-height: 1; }
+        .review-text { margin-bottom: 20px; font-style: italic; position: relative; z-index: 1; }
+        .review-author { display: flex; align-items: center; }
+        .author-avatar { width: 50px; height: 50px; border-radius: 50%; background-color: var(--light-gray); display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; flex-shrink: 0; }
+        .author-info h4 { font-size: 1.2rem; margin-bottom: 5px; }
+        .author-info p { color: var(--gray-color); font-size: 0.9rem; }
+        
+        /* Contact Section */
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info h3 { font-size: 2rem; margin-bottom: 25px; color: var(--secondary-color); }
+        .contact-details { margin-bottom: 30px; }
+        .contact-item { display: flex; margin-bottom: 20px; }
+        .contact-icon { min-width: 40px; height: 40px; background-color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; margin-right: 15px; flex-shrink: 0; }
+        .contact-text h4 { margin-bottom: 5px; font-size: 1.2rem; }
+        .contact-text p, .contact-text a { color: var(--gray-color); text-decoration: none; transition: var(--transition); }
+        .contact-text a:hover { color: var(--primary-color); }
+        .contact-form .form-group { margin-bottom: 20px; }
+        .contact-form label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 12px 15px; border: 1px solid var(--light-gray); border-radius: var(--border-radius); font-family: 'Open Sans', sans-serif; font-size: 1rem; transition: var(--transition); }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--primary-color); outline: none; box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2); }
+        .contact-form textarea { min-height: 150px; resize: vertical; }
+        .form-submit { background-color: var(--primary-color); color: white; border: none; padding: 14px 30px; border-radius: 50px; font-family: 'Open Sans', sans-serif; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: var(--transition); width: 100%; margin-top: 10px; }
+        .form-submit:hover { background-color: var(--secondary-color); transform: translateY(-2px); }
+        
+        /* Footer */
+        footer { background: linear-gradient(to right, var(--secondary-color), var(--primary-color)); color: white; padding: 60px 0 20px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-column h3 { font-size: 1.6rem; margin-bottom: 25px; position: relative; padding-bottom: 10px; }
+        .footer-column h3::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 3px; background-color: var(--accent-color); }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: var(--transition); display: block; padding: 5px 0; }
+        .footer-links a:hover { color: white; transform: translateX(5px); }
+        .footer-contact p { margin-bottom: 12px; display: flex; align-items: flex-start; }
+        .footer-contact i { margin-right: 10px; min-width: 20px; }
+        .copyright { text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.6); font-size: 0.95rem; }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .contact-container { grid-template-columns: 1fr; }
+            .map-container { height: 300px; }
+            .hero h1 { font-size: 3rem; }
+        }
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            nav ul { position: fixed; top: 80px; right: -100%; flex-direction: column; background: white; width: 80%; height: calc(100vh - 80px); padding: 30px; box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: var(--transition); z-index: 999; }
+            nav ul.active { right: 0; }
+            nav ul li { margin: 15px 0; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.25rem; }
+            .btn { display: block; width: 100%; margin: 10px 0; }
+            .btn-outline { margin-left: 0; }
+            section { padding: 60px 0; }
+            .section-title h2 { font-size: 2.2rem; }
+            .catalog-categories { flex-direction: column; align-items: center; }
+            .category-btn { width: 100%; margin-bottom: 10px; }
+        }
+        @media (max-width: 480px) {
+            .header-container { padding: 10px 0; }
+            .logo-text { font-size: 1.5rem; }
+            .hero { height: auto; min-height: 100vh; padding-top: 80px; padding-bottom: 60px; }
+            .hero-content { padding-top: 30px; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-title h2 { font-size: 1.9rem; }
+            .product-img { height: 170px; }
+            .review-card::before { font-size: 4rem; top: 10px; left: 15px; }
+        }
+        
+        /* Section visibility */
+        .section { display: none; animation: fadeIn 0.5s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Form success message */
+        .form-success { background-color: var(--success-color); color: white; padding: 15px; border-radius: var(--border-radius); margin-top: 15px; display: none; }
+        
+        /* Product Modal */
+        .product-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            position: relative;
+            text-align: center;
+        }
+        .close-product-modal {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+        .product-modal-title {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        .product-modal-price {
+            font-size: 1.6rem;
+            color: var(--accent-color);
+            margin: 15px 0;
+        }
+        .product-modal-desc {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">💧</div>
+                <div class="logo-text">Центр <span>сантехники</span> и отопления</div>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+            <nav>
+                <ul id="main-menu">
+                    <li><a href="#home" class="nav-link active">Главная</a></li>
+                    <li><a href="#catalog" class="nav-link">Каталог</a></li>
+                    <li><a href="#about" class="nav-link">О компании</a></li>
+                    <li><a href="#reviews" class="nav-link">Отзывы</a></li>
+                    <li><a href="#contacts" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content with Sections -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container hero-content">
+                    <h1>Качественная сантехника и отопление по доступным ценам</h1>
+                    <p>Широкий выбор ванн, раковин и отопительного оборудования для вашего дома и квартиры в Курске</p>
+                    <div>
+                        <a href="#catalog" class="btn" id="viewCatalogBtn">Смотреть каталог</a>
+                        <a href="#contacts" class="btn btn-outline">Связаться с нами</a>
+                    </div>
+                </div>
+            </div>
+            <div class="container advantages">
+                <div class="section-title">
+                    <h2>Наши преимущества</h2>
+                    <p>Почему выбирают наш магазин</p>
+                </div>
+                <div class="advantages-grid">
+                    <div class="advantage-card">
+                        <div class="advantage-icon">💰</div>
+                        <h3>Доступные цены</h3>
+                        <p>Предлагаем лучшие цены на сантехнику и отопительное оборудование без наценок посредников</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🏆</div>
+                        <h3>Гарантия качества</h3>
+                        <p>Все товары сертифицированы и имеют официальную гарантию от производителей</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🚚</div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставляем заказы по Курску и области в кратчайшие сроки</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🛠️</div>
+                        <h3>Профессиональная помощь</h3>
+                        <p>Консультации специалистов по выбору и установке оборудования</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section id="catalog" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Каталог товаров</h2>
+                    <p>Широкий выбор сантехники и отопительного оборудования</p>
+                </div>
+                <div class="catalog-categories">
+                    <button class="category-btn active" data-category="all">Все товары</button>
+                    <button class="category-btn" data-category="bathtubs">Ванны</button>
+                    <button class="category-btn" data-category="sinks">Раковины</button>
+                    <button class="category-btn" data-category="heating">Отопление</button>
+                </div>
+                <div class="products-grid">
+                    <!-- Bathtubs -->
+                    <div class="product-card" data-category="bathtubs" data-name="Чугунная ванна 170х70 см" data-price="от 8 990 ₽" data-desc="Классическая чугунная ванна с эмалированным покрытием, устойчивая к повреждениям и долговечная">
+                        <div class="product-img">🛁</div>
+                        <div class="product-info">
+                            <h3 class="product-title">Чугунная ванна 170х70 см</h3>
+                            <p class="product-desc">Классическая чугунная ванна с эмалированным покрытием, устойчивая к повреждениям и долговечная</p>
+                            <div class="product-price">от 8 990 ₽</div>
+                            <button class="btn detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-category="bathtubs" data-name="Акриловая ванна с гидромассажем" data-price="от 24 500 ₽" data-desc="Современная акриловая ванна с системой гидромассажа и подсветкой, 150х75 см">
+                        <div class="product-img">🛁</div>
+                        <div class="product-info">
+                            <h3 class="product-title">Акриловая ванна с гидромассажем</h3>
+                            <p class="product-desc">Современная акриловая ванна с системой гидромассажа и подсветкой, 150х75 см</p>
+                            <div class="product-price">от 24 500 ₽</div>
+                            <button class="btn detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-category="bathtubs" data-name="Стальная ванна эконом" data-price="от 5 490 ₽" data-desc="Надежная стальная ванна с антикоррозийным покрытием, доступная по цене">
+                        <div class="product-img">🛁</div>
+                        <div class="product-info">
+                            <h3 class="product-title">Стальная ванна эконом</h3>
+                            <p class="product-desc">Надежная стальная ванна с антикоррозийным покрытием, доступная по цене</p>
+                            <div class="product-price">от 5 490 ₽</div>
+                            <button class="btn detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                    <!-- Sinks -->
+                    <div class="product-card" data-category="sinks" data-name="Раковина-кувшинка 55 см" data-price="от 2 890 ₽" data-desc="Керамическая раковина для ванной комнаты с современным дизайном и отверстием под смеситель">
+                        <div class="product-img">🚰</div>
+                        <div class="product-info">
+                            <h3 class="product-title">Раковина-кувшинка 55 см</h3>
+                            <p class="product-desc">Керамическая раковина для ванной комнаты с современным дизайном и отверстием под смеситель</p>
+                            <div class="product-price">от 2 890 ₽</div>
+                            <button class="btn detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-category="sinks" data-name="Раковина на пьедестале" data-price="от 4 200 ₽" data-desc="Элегантная раковина на пьедестале из керамики, идеально подходит для небольших ванных комнат">
+                        <div class="product-img">🚰</div>
+                        <div class="product-info">
+                            <h3 class="product-title">Раковина на пьедестале</h3>
+                            <p class="product-desc">Элегантная раковина на пьедестале из керамики, идеально подходит для небольших ванных комнат</p>
+                            <div class="product-price">от 4 200 ₽</div>
+                            <button class="btn detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-category="sinks" data-name="Комплект: раковина + шкаф" data-price="от 12 900 ₽" data-desc="Стильный комплект из керамической раковины и подвесного шкафа с зеркалом">
+                        <div class="product-img">🚰</div>
+                        <div class="product-info">
+                            <h3 class="product-title">Комплект: раковина + шкаф</h3>
+                            <p class="product-desc">Стильный комплект из керамической раковины и подвесного шкафа с зеркалом</p>
+                            <div class="product-price">от 12 900 ₽</div>
+                            <button class="btn detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                    <!-- Heating -->
+                    <div class="product-card" data-category="heating" data-name="Газовый котел 24 кВт" data-price="от 32 500 ₽" data-desc="Экономичный настенный газовый котел с закрытой камерой сгорания и электронным управлением">
+                        <div class="product-img">🔥</div>
+                        <div class="product-info">
+                            <h3 class="product-title">Газовый котел 24 кВт</h3>
+                            <p class="product-desc">Экономичный настенный газовый котел с закрытой камерой сгорания и электронным управлением</p>
+                            <div class="product-price">от 32 500 ₽</div>
+                            <button class="btn detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-category="heating" data-name="Алюминиевый радиатор" data-price="от 3 200 ₽" data-desc="Современный алюминиевый радиатор с высокой теплоотдачей и стильным дизайном, 500 мм">
+                        <div class="product-img">🔥</div>
+                        <div class="product-info">
+                            <h3 class="product-title">Алюминиевый радиатор</h3>
+                            <p class="product-desc">Современный алюминиевый радиатор с высокой теплоотдачей и стильным дизайном, 500 мм</p>
+                            <div class="product-price">от 3 200 ₽</div>
+                            <button class="btn detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-category="heating" data-name="Теплый пол электрический" data-price="от 8 990 ₽" data-desc="Комплект электрического теплого пола для помещений до 10 м² с терморегулятором">
+                        <div class="product-img">🔥</div>
+                        <div class="product-info">
+                            <h3 class="product-title">Теплый пол электрический</h3>
+                            <p class="product-desc">Комплект электрического теплого пола для помещений до 10 м² с терморегулятором</p>
+                            <div class="product-price">от 8 990 ₽</div>
+                            <button class="btn detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>О компании</h2>
+                    <p>Наша история и информация о магазине</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Центр сантехники и отопления</h3>
+                        <p>Мы работаем на рынке сантехнического оборудования Курска с 2010 года. За это время зарекомендовали себя как надежный поставщик качественной сантехники и отопительного оборудования по доступным ценам.</p>
+                        <p>Наш магазин предлагает широкий ассортимент продукции от ведущих российских и зарубежных производителей. Мы тщательно отбираем товары, чтобы гарантировать их долговечность и надежность.</p>
+                        <p>В нашем штате работают опытные консультанты, которые помогут подобрать оптимальное решение для вашего дома или квартиры, учитывая все ваши пожелания и особенности помещения.</p>
+                        <div class="working-hours">
+                            <h4>Режим работы</h4>
+                            <ul>
+                                <li><span>Понедельник-Пятница:</span> <span>08:00–18:00</span></li>
+                                <li><span>Суббота:</span> <span>08:00–15:00</span></li>
+                                <li><span>Воскресенье:</span> <span>Выходной</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <h3>Наш адрес:</h3>
+                            <p>ул. Пост Кривец, 1Д,<br>г. Курск, Железнодорожный округ</p>
+                            <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.9;">Карта будет доступна на полной версии сайта</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Отзывы клиентов</h2>
+                    <p>Что говорят о нас наши покупатели</p>
+                </div>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <p class="review-text">Очень понравился магазин и сотрудники, приятно удивили цены. Заехали случайно, следуя из Лемана Про и были вознаграждены, наконец то нашли что хотели по приемлемой для нас стоимости. Если вы ищите не дорогую качественную ванну, раковину то вам сюда!!!</p>
+                        <div class="review-author">
+                            <div class="author-avatar">А</div>
+                            <div class="author-info">
+                                <h4>Анна К.</h4>
+                                <p>г. Курск</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <p class="review-text">Покупал котел для дачи. Консультант подробно рассказал о всех моделях, помог выбрать оптимальный вариант по соотношению цена-качество. Доставили на следующий день. Очень доволен обслуживанием!</p>
+                        <div class="review-author">
+                            <div class="author-avatar">М</div>
+                            <div class="author-info">
+                                <h4>Михаил С.</h4>
+                                <p>г. Курск</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <p class="review-text">Заказывала комплект сантехники для ванной (ванна, раковина, смесители). Все привезли в целости и сохранности, упаковано отлично. Цены действительно ниже, чем в других магазинах Курска. Рекомендую!</p>
+                        <div class="review-author">
+                            <div class="author-avatar">Е</div>
+                            <div class="author-info">
+                                <h4>Елена В.</h4>
+                                <p>г. Курск</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacts Section -->
+        <section id="contacts" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Контакты</h2>
+                    <p>Свяжитесь с нами для консультации или заказа</p>
+                </div>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Информация для связи</h3>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">📍</div>
+                                <div class="contact-text">
+                                    <h4>Адрес</h4>
+                                    <p>ул. Пост Кривец, 1Д, г. Курск, Железнодорожный округ</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">🕒</div>
+                                <div class="contact-text">
+                                    <h4>Режим работы</h4>
+                                    <p>пн-пт 08:00–18:00; сб 08:00–15:00</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📱</div>
+                                <div class="contact-text">
+                                    <h4>Телефон</h4>
+                                    <p><a href="tel:+74712555555">+7 (4712) 55-55-55</a></p>
+                                    <p><a href="tel:+79106800000">+7 (910) 680-00-00</a></p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">✉️</div>
+                                <div class="contact-text">
+                                    <h4>Email</h4>
+                                    <p><a href="mailto:info@santeh-kursk.ru">info@santeh-kursk.ru</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-container">
+                        <h3>Форма обратной связи</h3>
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Ваше имя *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Сообщение *</label>
+                                <textarea id="message" name="message" required></textarea>
+                            </div>
+                            <button type="submit" class="form-submit">Отправить сообщение</button>
+                            <div class="form-success" id="formSuccess">Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.</div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Центр сантехники и отопления</h3>
+                    <p>Широкий выбор качественной сантехники и отопительного оборудования по доступным ценам в Курске.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Меню сайта</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" class="footer-link">Главная</a></li>
+                        <li><a href="#catalog" class="footer-link">Каталог товаров</a></li>
+                        <li><a href="#about" class="footer-link">О компании</a></li>
+                        <li><a href="#reviews" class="footer-link">Отзывы</a></li>
+                        <li><a href="#contacts" class="footer-link">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <div class="footer-contact">
+                        <p>📍 <span>ул. Пост Кривец, 1Д, г. Курск, Железнодорожный округ</span></p>
+                        <p>🕒 <span>пн-пт 08:00–18:00; сб 08:00–15:00</span></p>
+                        <p>📱 <span><a href="tel:+74712555555">+7 (4712) 55-55-55</a></span></p>
+                        <p>✉️ <span><a href="mailto:info@santeh-kursk.ru">info@santeh-kursk.ru</a></span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Центр сантехники и отопления. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для товаров -->
+    <div id="productModal" class="product-modal">
+        <div class="product-modal-content">
+            <span class="close-product-modal">&times;</span>
+            <div class="product-modal-title" id="modalProductTitle"></div>
+            <div class="product-modal-price" id="modalProductPrice"></div>
+            <div class="product-modal-desc" id="modalProductDesc"></div>
+            <button class="btn" onclick="closeProductModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mainMenu = document.getElementById('main-menu');
+            mobileMenuBtn.addEventListener('click', function() {
+                mainMenu.classList.toggle('active');
+                mobileMenuBtn.innerHTML = mainMenu.classList.contains('active') ? '✕' : '☰';
+            });
+
+            // Функция переключения секций
+            function showSection(sectionId) {
+                // Скрыть все секции
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                // Показать нужную
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) targetSection.classList.add('active');
+                
+                // Обновить активный пункт меню
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + sectionId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Закрыть мобильное меню, если открыто
+                if (mainMenu.classList.contains('active')) {
+                    mainMenu.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '☰';
+                }
+                
+                // Прокрутить страницу вверх
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Навигация по клику на пункты меню
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    showSection(targetId);
+                });
+            });
+
+            // Кнопка "Смотреть каталог" теперь работает
+            const viewCatalogBtn = document.getElementById('viewCatalogBtn');
+            if (viewCatalogBtn) {
+                viewCatalogBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showSection('catalog');
+                });
+            }
+
+            // Кнопки "Подробнее" в карточках товаров
+            const detailBtns = document.querySelectorAll('.detail-btn');
+            const productModal = document.getElementById('productModal');
+            const modalTitle = document.getElementById('modalProductTitle');
+            const modalPrice = document.getElementById('modalProductPrice');
+            const modalDesc = document.getElementById('modalProductDesc');
+            
+            function openProductModal(title, price, desc) {
+                modalTitle.textContent = title;
+                modalPrice.textContent = price;
+                modalDesc.textContent = desc;
+                productModal.style.display = 'flex';
+            }
+            
+            function closeProductModal() {
+                productModal.style.display = 'none';
+            }
+            
+            window.closeProductModal = closeProductModal;
+            
+            detailBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const productCard = this.closest('.product-card');
+                    const title = productCard.getAttribute('data-name') || productCard.querySelector('.product-title')?.textContent || 'Товар';
+                    const price = productCard.getAttribute('data-price') || productCard.querySelector('.product-price')?.textContent || 'Цена не указана';
+                    const desc = productCard.getAttribute('data-desc') || productCard.querySelector('.product-desc')?.textContent || 'Описание отсутствует';
+                    openProductModal(title, price, desc);
+                });
+            });
+            
+            // Закрытие модального окна по клику на крестик или фон
+            document.querySelector('.close-product-modal').addEventListener('click', closeProductModal);
+            productModal.addEventListener('click', function(e) {
+                if (e.target === productModal) closeProductModal();
+            });
+
+            // Категорийная фильтрация (оставлена без изменений)
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const products = document.querySelectorAll('.product-card');
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const category = this.getAttribute('data-category');
+                    products.forEach(product => {
+                        if (category === 'all' || product.getAttribute('data-category') === category) {
+                            product.style.display = 'block';
+                        } else {
+                            product.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Отправка формы обратной связи (без изменений)
+            const contactForm = document.getElementById('contactForm');
+            const formSuccess = document.getElementById('formSuccess');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(contactForm);
+                    const submitBtn = contactForm.querySelector('.form-submit');
+                    const originalText = submitBtn.innerText;
+                    
+                    submitBtn.disabled = true;
+                    submitBtn.innerText = 'Отправка...';
+
+                    fetch('/submit-form', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            formSuccess.style.display = 'block';
+                            contactForm.reset();
+                            setTimeout(() => {
+                                formSuccess.style.display = 'none';
+                            }, 5000);
+                        } else {
+                            alert('Ошибка: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Произошла ошибка при отправке');
+                    })
+                    .finally(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = originalText;
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
